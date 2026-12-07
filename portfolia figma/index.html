@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vazifa royhati</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div>
+        <h2>mening vazifalarim</h2>
+
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Yangi vazifa yozing...">
+            <button class="add-btn" onclick="addTask()">Qo'shish</button>
+
+            <ul id="taskList">
+                <li onclick="toggleTask(this)">
+                    <span>GitHub portfolioni yangilash</span>
+                    <button class="delete-btn" onclick="deleteTask(event, this)">X</button>
+                </li>
+            </ul>
+
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('taskList');
+
+
+        function addTask() {
+            const text = input.value.trim();
+            if (text === '') return;
+
+            const li = document.createElement('li');
+            li.onclick = function () { toggleTask(this); };
+            li.innerHTML = `
+                <span>${text}</span>
+                <button class="delete-btn" onclick="deleteTask(event, this)">X</button>
+            `;
+
+            list.appendChild(li);
+            input.value = '';
+        }
+
+
+        function toggleTask(element) {
+            element.classList.toggle('completed');
+        }
+
+        
+        function deleteTask(event, button) {
+            event.stopPropagation();
+            button.parentElement.remove();
+        }
+
+
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') addTask();
+        });
+    </script>
+</body>
+
+</html>
